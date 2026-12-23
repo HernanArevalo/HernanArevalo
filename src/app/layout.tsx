@@ -1,9 +1,10 @@
 import { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Syne } from "next/font/google";
+import localFont from "next/font/local";
 import { githubURL, linkedinURL } from "@/constants/socials";
 
-const fontSyne = Syne({ subsets: ["latin"] });
+const fontText = localFont({ src: "../fonts/inter-latin.woff2", weight: "100 900", variable: "--font-text" });
+const fontDisplay = localFont({ src: "../fonts/syne-latin.woff2", weight: "400 800", variable: "--font-display" });
 
 const siteUrl = "https://hernanarevalo.com.ar";
 const title = "Hernán Arévalo | AI Automation Engineer & Fullstack Developer";
@@ -51,8 +52,8 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={fontSyne.className}>
+    <html lang="en" className={`${fontText.variable} ${fontDisplay.variable}`}>
+      <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
       </body>

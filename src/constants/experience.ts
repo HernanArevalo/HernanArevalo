@@ -14,7 +14,7 @@ export const experience = [
     company: "Oeste Gafas",
     period: "2024",
     points: [
-      "Resolved about 15 critical incidents a week and cut team downtime by 20%.",
+      "Resolved about 15 incidents a week and cut team downtime by 20%.",
       "Helped the company migrate to new tools and digital processes.",
     ],
   },

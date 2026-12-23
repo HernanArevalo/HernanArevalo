@@ -119,7 +119,7 @@ const Navbar = () => {
               animate="visible"
               variants={textVariants}
             >
-              <FlipLink href="/" textSize="text-2xl" textFontSize="font-[700]" textTransform="normal-case">
+              <FlipLink href="/" textSize="text-2xl" textFontSize="font-[700]" textTransform="normal-case" className="font-display">
                 Hernán Arévalo
               </FlipLink>
             </motion.div>

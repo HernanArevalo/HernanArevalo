@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
 html {
   scroll-behavior: smooth;
   background-color: #111111;
@@ -33,6 +39,7 @@ html {
 }
 
 .parallax .scroller {
+  font-family: var(--font-display), system-ui, sans-serif;
   font-size: 100px;
   font-weight: 700;
   display: flex;

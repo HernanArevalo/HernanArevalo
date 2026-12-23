@@ -5,13 +5,13 @@ import Link from "next/link";
 const DURATION = 0.25;
 const STAGGER = 0.025;
 
-const FlipLink = ({ children, href, textSize = "text-[18px]", textTransform = "uppercase", textFontSize = "font-[600]", textColor = "text-white" }) => {
+const FlipLink = ({ children, href, textSize = "text-[18px]", textTransform = "uppercase", textFontSize = "font-[600]", textColor = "text-white", className = "" }) => {
   return (
     <Link href={href} passHref>
       <motion.div
         initial="initial"
         whileHover="hovered"
-        className={`relative block overflow-hidden whitespace-nowrap hover:text-primary-green ${textSize} ${textFontSize} ${textTransform} ${textColor}`}
+        className={`relative block overflow-hidden whitespace-nowrap hover:text-primary-green ${textSize} ${textFontSize} ${textTransform} ${textColor} ${className}`}
         style={{
           lineHeight: "1.5em",
         }}

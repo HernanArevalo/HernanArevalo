@@ -2,10 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { FaEye } from "react-icons/fa";
-import { Courier_Prime } from "next/font/google";
 import { getViews, updateViews } from "@/utils/getViews";
-
-const fontCourier = Courier_Prime({ weight: ["400"], subsets: ["latin"] });
 
 export const ViewsCounter = () => {
   const [views, setViews] = useState<number>(0);
@@ -38,7 +35,7 @@ export const ViewsCounter = () => {
         `}
       >
         <FaEye />
-        <span className={fontCourier.className + "m-auto"}>
+        <span className="font-mono m-auto">
           {(views).toLocaleString("es-AR")}
         </span>
       </div>
