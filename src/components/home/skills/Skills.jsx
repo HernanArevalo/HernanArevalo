@@ -1,76 +1,25 @@
-import { motion, useAnimation } from "framer-motion";
-import { useEffect } from "react";
-import { useInView } from "react-intersection-observer";
-
 import Image from "next/image";
 import { Wrapper } from "../../shared/wrapper";
-import { skills } from "@/constants/skills";
+import { skillGroups } from "@/constants/skills";
 
-const skillVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: {
-        opacity: 1,
-        scale: 1,
-        transition: { type: "spring", stiffness: 100 }
-    },
-    hover: { scale: 1.2, transition: { type: "spring", stiffness: 300 } },
-};
-
-const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: {
-            staggerChildren: 0.1,
-            delayChildren: 0.2,
-        },
-    },
-};
-
-const Skills = () => {
-    const controls = useAnimation();
-    const { ref, inView } = useInView({ threshold: 0.2 });
-
-    useEffect(() => {
-        if (inView) {
-            controls.start("visible");
-        } else {
-            controls.start("hidden");
-        }
-    }, [controls, inView]);
-
-
-    return (
-        <Wrapper>
-            <motion.div
-            id="skills"
-                ref={ref}
-                className="div-container flex flex-wrap justify-center items-center gap-x-6 xl:gap-x-14 gap-y-6 xl:gap-y-10  py-20 xl:px-0 px-3"
-            // variants={containerVariants}
-            // initial="hidden"
-            // animate={controls}
-            >
-                {skills.map((skill, idx) => (
-                    <motion.div
-                        key={idx}
-                        className="flex flex-col xl:gap-2 justify-center items-center"
-                        variants={skillVariants}
-                        whileHover="hover"
-                    >
-                        <div className="bg-gray-500/10 p-3 xl:p-4 rounded-xl flex justify-center items-center text-center">
-                            <Image
-                                src={skill.icon}
-                                alt={skill.name}
-                                className="w-[40px] h-[40px] xl:w-[50px] xl:h-[50px] object-contain"
-                            />
-
-                        </div>
-                        <p className="text-center">{skill.name}</p>
-                    </motion.div>
-                ))}
-            </motion.div>
-        </Wrapper>
-    );
-};
+const Skills = () => (
+  <Wrapper>
+    <section id="skills" aria-label="Skills" className="grid md:grid-cols-2 gap-6 py-16 px-3 lg:px-0">
+      {skillGroups.map(({ title, skills }) => (
+        <div key={title} className="rounded-2xl border border-primary-white/10 p-5 xl:p-8">
+          <h3 className="text-xl xl:text-2xl font-semibold mb-5">{title}</h3>
+          <ul className="flex flex-wrap gap-3">
+            {skills.map(({ name, icon }) => (
+              <li key={name} className="flex items-center gap-2 bg-primary-white/5 rounded-lg px-3 py-2">
+                {icon && <Image src={icon} alt="" className="w-6 h-6 object-contain" />}
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  </Wrapper>
+);
 
 export default Skills;

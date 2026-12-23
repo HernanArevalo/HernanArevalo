@@ -5,9 +5,9 @@ import Cards from "./Cards"
 const Learning = () => {
     return (
         <Wrapper>
-            <div id='learning' className='div-container min-h-screen flex xl:py-20 flex-col justify-center items-center w-full'>
+            <div id='learning' className='div-container flex py-20 flex-col justify-center items-center w-full'>
                 <Heading
-                    tag="h1"
+                    tag="p"
                     text="Learning Journey"
                     styleType="h1"
                 />

@@ -40,10 +40,10 @@ const About = () => {
     >
       <Wrapper>
         <div className="flex flex-col justify-center items-center w-full min-h-screen py-20">
-          <Heading tag="h1" text="About Me" styleType="h1" />
+          <Heading tag="p" text="About Me" styleType="h1" />
           <Heading
             tag="h2"
-            text="Building Digital Solutions, From Code to Automation"
+            text="A developer who automates the boring part"
             styleType="h2"
             maxWidth="1000px"
           />
@@ -55,7 +55,7 @@ const About = () => {
             >
               <Image
                 src={user}
-                alt="About Image"
+                alt="Hernán Arévalo outdoors"
                 width={1080}
                 height={1080}
                 className="w-[600px] h-[400px] object-cover object-right transition-transform duration-500 border-primary-white/30 border-4 rounded-3xl overflow-hidden"
@@ -76,10 +76,10 @@ const About = () => {
                   className="flex flex-col"
                 >
                   <p className="text-primary-white text-7xl font-semibold">
-                    04+
+                    4+
                   </p>
                   <p className="text-secondary-text text-xl font-normal">
-                    Years Experience
+                    Years in tech
                   </p>
                 </motion.div>
                 <motion.div
@@ -87,10 +87,10 @@ const About = () => {
                   className="flex flex-col"
                 >
                   <p className="text-primary-white text-7xl font-semibold">
-                    20+
+                    B2
                   </p>
                   <p className="text-secondary-text text-xl font-normal">
-                    Projects Completed
+                    English (FL-UNC)
                   </p>
                 </motion.div>
               </div>

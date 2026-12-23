@@ -6,8 +6,9 @@ import { TiSocialLinkedin } from 'react-icons/ti';
 import { TbBrandGithubFilled } from 'react-icons/tb';
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { motion } from 'framer-motion';
-import { useRouter } from 'next/navigation';
+import { heroText, role } from '@/constants/about';
 import {
+  curriculumEsURL,
   curriculumURL,
   githubURL,
   instagramURL,
@@ -16,28 +17,27 @@ import {
 } from '@/constants/socials';
 
 const Hero = () => {
-  const router = useRouter();
-  const seeWorkHandle = () => {
-    router.push('#portfolio');
-  };
-
   const socialIcon = [
     {
+      label: 'GitHub',
       icon: <TbBrandGithubFilled size={28} />,
       link: githubURL,
       color: "#181717"
     },
     {
+      label: 'LinkedIn',
       icon: <TiSocialLinkedin size={28} />,
       link: linkedinURL,
       color: "#0A66C2"
     },
     {
+      label: 'Instagram',
       icon: <FaInstagram size={28} />,
       link: instagramURL,
       color: "#E1306C"
     },
     {
+      label: 'WhatsApp',
       icon: <FaWhatsapp size={28} />,
       link: whatsappURL,
       color: "#25D366"
@@ -49,7 +49,7 @@ const Hero = () => {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 1.2, ease: 'easeOut' },
+      transition: { duration: 0.6, ease: 'easeOut' },
     },
   };
 
@@ -58,7 +58,7 @@ const Hero = () => {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 1.2, ease: 'easeOut' },
+      transition: { duration: 0.6, ease: 'easeOut' },
     },
   };
 
@@ -80,7 +80,7 @@ const Hero = () => {
     visible: {
       opacity: 1,
       x: 0,
-      transition: { duration: 1.2, ease: 'easeOut' },
+      transition: { duration: 0.6, ease: 'easeOut' },
     },
   };
   const svgVariants = {
@@ -88,7 +88,7 @@ const Hero = () => {
     visible: {
       opacity: 1,
       x: 0,
-      transition: { duration: 1.2, ease: 'easeOut' },
+      transition: { duration: 0.6, ease: 'easeOut' },
     },
   };
   return (
@@ -96,7 +96,7 @@ const Hero = () => {
       id="home"
       className="div-container flex md:flex-row flex-col relative group md:max-w-screen-lg xl:max-w-screen-2xl mx-auto"
     >
-      <div className="absolute inset-0 top-[15%] left-[1%] md:ml-[-0.5rem] ml-0 hidden md:block w-fit">
+      <div className="absolute inset-0 top-[10%] left-[1%] md:ml-[-0.5rem] ml-0 hidden md:block w-fit">
         <motion.div
           initial="hidden"
           animate="visible"
@@ -142,36 +142,40 @@ const Hero = () => {
         >
           <motion.div
             variants={textVariants}
-            className="flex flex-col lg:justify-start justify-center lg:text-left text-center md:gap-y-4 ml-[0rem] xl:ml-[-2.5rem]"
+            className="flex flex-col lg:justify-start justify-center lg:text-left text-center md:gap-y-4 "
           >
-            <h2 className="text-lg md:text-2xl font-bold text-secondary-text">
-              Hello There,
-            </h2>
-            <h1 className="sm:text-5xl text-5xl lg:text-6xl xl:text-6xl 2xl:text-7xl font-semibold">
-              I am <span className="name text-primary-green">Hernán</span>
+            <p className="text-lg md:text-2xl font-bold text-secondary-text">
+              Hi, I&apos;m <span className="text-primary-green">Hernán Arévalo</span>
+            </p>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl 2xl:text-7xl font-semibold max-w-[700px]">
+              {role}
+              <span className="block mt-3 text-xl md:text-2xl lg:text-3xl text-secondary-text">
+                &amp; Fullstack Developer
+              </span>
             </h1>
-            <h3 className="sm:text-5xl text-5xl lg:text-6xl xl:text-6xl 2xl:text-7xl font-semibold">
-              FullStack Developer
-            </h3>
-            <p className="text-lg lg:text-xl lg:text-left text-center lg:mx-0 mx-auto max-w-[500px] text-secondary-text tracking-wide">
-              My passion for design, code, and web interaction fuels my journey
-              in the development realm.
+            <p className="text-lg lg:text-xl lg:text-left text-center lg:mx-0 mx-auto max-w-[560px] mt-4 md:mt-0 text-secondary-text">
+              {heroText}
             </p>
             <motion.div
               variants={buttonVariants}
               className="flex flex-wrap gap-4 xl:gap-x-6 lg:justify-start justify-center items-center mt-6 z-10"
             >
-              <button
-                onClick={() => seeWorkHandle()}
+              <a
+                href="#portfolio"
                 className="border text-lg lg:text-xl font-semibold hover:bg-primary-white hover:text-primary-gray transition-all ease-in-out duration-300 border-secondary-text/20 rounded-lg lg:rounded-xl py-3 lg:py-3 px-8 md:px-10 text-primary-white"
               >
-                See my Work
-              </button>
-              <a href={curriculumURL} target="_blank">
-                <button className="text-secondary-text text-lg lg:text-xl font-semibold hover:text-primary-white ease-in-out duration-300 transition-all">
-                  Download CV
-                </button>
+                See my work
               </a>
+              <p className="text-secondary-text text-lg lg:text-xl font-semibold">
+                CV:{' '}
+                <a href={curriculumURL} target="_blank" className="underline underline-offset-4 hover:text-primary-white transition-colors">
+                  English
+                </a>
+                {' / '}
+                <a href={curriculumEsURL} target="_blank" hrefLang="es" className="underline underline-offset-4 hover:text-primary-white transition-colors">
+                  Español
+                </a>
+              </p>
             </motion.div>
           </motion.div>
 
@@ -179,12 +183,13 @@ const Hero = () => {
             initial="hidden"
             animate="visible"
             variants={pictureVariants}
-            transition={{ delay: 2, duration: 0.5, ease: 'easeInOut' }}
+            transition={{ delay: 0.2, duration: 0.5, ease: 'easeInOut' }}
             className="overflow-hidden w-full lg:w-[30%] mt-5 transition-transform duration-300 border-primary-white/30 border-4 rounded-3xl"
           >
             <Image
               src={profilePicture}
-              alt="profile photo"
+              priority
+              alt="Hernán Arévalo"
               height={1080}
               width={1080}
               className="lg:w-[500px] w-full object-cover lg:h-[500px]"
@@ -196,6 +201,8 @@ const Hero = () => {
               <a
                 href={e.link}
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label={e.label}
                 key={index}
                 className="bg-secondary-text/10 cursor-pointer hover:bg-primary-white/30 hover:text-[var(--hover-color)] ease-linear duration-200 transition-all rounded-lg text-secondary-text flex flex-col justify-center items-center p-3"
                 style={{ "--hover-color": e.color }}

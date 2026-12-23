@@ -1,4 +1,3 @@
-![Intro GIF](intro.gif)
 
 <p align="left">
   <img src="https://komarev.com/ghpvc/?username=HernanArevalo&label=Profile%20views&color=0e75b6&style=flat" />
@@ -6,7 +5,7 @@
 
 # 👋 Hi, I'm Hernán (Nan)
 
-### Fullstack Software Engineer • Automation • Product Development
+### AI Automation Engineer & Fullstack Developer
 
 I'm a Systems Engineering student passionate about building software that solves real problems.
 
@@ -106,11 +105,11 @@ This project taught me a lot about problem solving, hardware and systems thinkin
 
 ## 🌐 Let's connect
 
-Website → <a src="https://hernanarevalo.com.ar">**hernanarevalo.com.ar**</a>
+Website → <a href="https://hernanarevalo.com.ar">**hernanarevalo.com.ar**</a>
 <br/>
-LinkedIn → <a src="https://linkedin.com/in/HernanArevalo">**linkedin.com/in/HernanArevalo**</a>
+LinkedIn → <a href="https://linkedin.com/in/HernanArevalo">**linkedin.com/in/HernanArevalo**</a>
 <br/>
-GitHub → <a src="https://github.com/HernanArevalo">**github.com/HernanArevalo**</a>
+GitHub → <a href="https://github.com/HernanArevalo">**github.com/HernanArevalo**</a>
 <br/>
 Email → <a src="mailto=hernanarevalo16@gmail.com">**hernanarevalo16@gmail.com**</a>
 

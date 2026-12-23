@@ -1,118 +1,120 @@
-import { useRef, useState } from "react";
-import Image, { StaticImageData } from "next/image";
-import { useRouter } from "next/navigation";
-import { motion, useInView } from "framer-motion";
+import Image from "next/image";
 import { FaGithub } from "react-icons/fa";
-import { FiLink } from "react-icons/fi";
+import { FiExternalLink } from "react-icons/fi";
 import { Wrapper } from "../../shared/wrapper";
-import { projects as portfolioCards } from "@/constants/proyects";
+import Heading from "../../shared/heading/Heading";
+import { caseStudy, moreProjects, projects } from "@/constants/projects";
 
-interface project {
-    name: string,
-    image: StaticImageData,
-    link: string,
-    githubLink: string
-}
+const Stack = ({ items }: { items: string[] }) => (
+  <ul className="flex flex-wrap gap-2">
+    {items.map((item) => (
+      <li key={item} className="text-sm text-secondary-text border border-primary-white/10 rounded-md px-2 py-1">
+        {item}
+      </li>
+    ))}
+  </ul>
+);
 
-const Projects = () => {
-    const [showMore, setShowMore] = useState(false);
-    const router = useRouter();
-
-    const visibleCards = showMore ? portfolioCards : portfolioCards.slice(0, 4);
-
-    const textVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-    };
-
-    const h1Ref = useRef(null);
-    const h2Ref = useRef(null);
-    const isH1InView = useInView(h1Ref, { once: true });
-    const isH2InView = useInView(h2Ref, { once: true });
-
-    return (
-        <Wrapper>
-            <div
-                id="portfolio"
-                className="div-container min-h-screen h-full text-center items-start justify-start w-full flex md:mt-32 lg:mt-32 lg:px-0 md:px-0 px-3 pt-20"
-            >
-                <div className="flex flex-col w-full justify-start items-start text-start">
-                    <motion.h1
-                        ref={h1Ref}
-                        className="text-primary-green text-lg font-medium"
-                        variants={textVariants}
-                        initial="hidden"
-                        animate={isH1InView ? "visible" : "hidden"}
-                    >
-                        Portfolio
-                    </motion.h1>
-                    <motion.h2
-                        ref={h2Ref}
-                        className="text-primary-white text-[40px] sm:text-[40px] md:text-[40px] xl:text-7xl font-semibold py-3"
-                        variants={textVariants}
-                        initial="hidden"
-                        animate={isH2InView ? "visible" : "hidden"}
-                    >
-                        Latest Projects
-                    </motion.h2>
-                    <div className="grid sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-2 mt-6 md:mt-10 md:gap-x-20 lg:gap-x-20 gap-y-10 lg:gap-y-16 w-full">
-                        {visibleCards.map((e, index) => (
-
-                            <motion.div
-                                key={index}
-                                className={`w-full h-[400px]  md:max-h-[400px] rounded-2xl relative overflow-hidden group ${index % 2 === 1 ? "xl:-mt-[10rem]" : ""
-                                    }`}
-                                variants={textVariants}
-                                initial="hidden"
-                                animate={isH1InView ? "visible" : "hidden"}
-                            >
-
-                                <div className="absolute top-50 left-0 w-full h-[30%] bg-gradient-to-b from-black/80 via-black/40 to-transparent flex items-start justify-start p-5 z-50">
-                                    <h2 className="text-white text-xl font-semibold">{e.name}</h2>
-                                </div>
-
-                                <Image
-                                    src={e.image}
-                                    alt={e.name}
-                                    width={1080}
-                                    height={1080}
-                                    className="w-full h-full object-cover rounded-2xl group-hover:scale-110 ease-in-out duration-500 transition-all"
-                                />
-
-                                <div className="flex items-center bg-gradient-to-t h-[50%] from-black via-black/50 to-transparent 
-                                                justify-center w-full gap-5 translate-y-56 group-hover:-translate-y-40 ease-linear transition-all duration-300">
-                                    {e.githubLink !== "" &&
-                                        <button onClick={() => window.open(e.githubLink, '_blank')} className="bg-primary-gray border border-primary-white/20  text-white hover:scale-110 ease-in-out duration-150 transition-all  rounded-xl w-14 h-14 flex justify-center items-center">
-                                            <FaGithub size={25} />
-                                        </button>
-                                    }
-                                    {!!e.link &&
-                                        <button onClick={() => window.open(e.link, '_blank')} className="bg-primary-gray text-white  border border-primary-white/20 hover:scale-110 ease-in-out duration-150 transition-all  rounded-xl w-14 h-14  flex justify-center items-center">
-                                            <FiLink size={25} />
-                                        </button>
-                                    }
-
-                                </div>
-                            </motion.div>
-                        ))}
-
-                        {/* Empty div for the first column to create space */}
-                        <div className="hidden md:block xl:block"></div>
-
-                        {/* Show More/Show Less button */}
-                        <div className="flex justify-center mb-10 xl:-mt-[10rem]">
-                            <motion.button
-                                onClick={() => setShowMore(!showMore)}
-                                className="border text-lg max-h-[60px] lg:text-xl font-semibold hover:bg-primary-white hover:text-primary-gray transition-all ease-in-out duration-300 border-secondary-text/20 rounded-lg lg:rounded-xl py-3 lg:py-3 px-8 md:px-14 text-primary-white"
-                            >
-                                {showMore ? "Show Less" : "More Projects"}
-                            </motion.button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </Wrapper>
-    );
+const Links = ({ name, link, githubLink }: { name: string; link?: string; githubLink?: string }) => {
+  const className =
+    "inline-flex items-center gap-2 py-2 font-medium text-primary-white hover:text-primary-green transition-colors duration-200";
+  return (
+    <div className="flex flex-wrap gap-x-6">
+      {link && (
+        <a href={link} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${name}`} className={className}>
+          <FiExternalLink size={18} /> Visit
+        </a>
+      )}
+      {githubLink && (
+        <a href={githubLink} target="_blank" rel="noopener noreferrer" aria-label={`Code of ${name}`} className={className}>
+          <FaGithub size={18} /> Code
+        </a>
+      )}
+    </div>
+  );
 };
+
+const Projects = () => (
+  <Wrapper>
+    <section id="portfolio" className="w-full px-3 lg:px-0 pt-28 pb-20">
+      <div className="flex flex-col items-center">
+        <Heading tag="p" text="Portfolio" styleType="h1" />
+        <Heading tag="h2" text="Software that people use" styleType="h2" maxWidth="1000px" />
+      </div>
+
+      <article className="mt-10 xl:mt-16 rounded-2xl border border-primary-white/10 bg-primary-gray overflow-hidden">
+        <div className="grid lg:grid-cols-2">
+          <Image
+            src={caseStudy.image}
+            alt="Screens of the Oeste Gafas sales and stock platform"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="w-full h-full max-h-[320px] lg:max-h-none object-cover"
+          />
+          <div className="p-5 md:p-8 xl:p-10 flex flex-col gap-5">
+            <h3 className="text-2xl xl:text-3xl font-semibold">{caseStudy.name}</h3>
+            <p className="text-lg text-secondary-text">{caseStudy.problem}</p>
+            <p className="text-lg text-secondary-text">{caseStudy.solution}</p>
+            <dl className="grid grid-cols-3 gap-4">
+              {caseStudy.results.map(({ value, label }) => (
+                <div key={label} className="flex flex-col-reverse justify-end">
+                  <dt className="text-sm md:text-base text-secondary-text">{label}</dt>
+                  <dd className="text-2xl md:text-4xl font-semibold text-primary-green">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <Stack items={caseStudy.stack} />
+            <Links {...caseStudy} />
+          </div>
+        </div>
+        <div className="border-t border-primary-white/10 p-5 md:p-8 xl:p-10">
+          <h4 className="text-lg font-semibold mb-5">What happens when a web order comes in</h4>
+          <ol className="grid gap-6 md:grid-cols-4">
+            {caseStudy.flow.map(({ title, detail }, index) => (
+              <li key={title} className="border-l-2 md:border-l-0 md:border-t-2 border-primary-green pl-4 md:pl-0 md:pt-4">
+                <p className="font-semibold">
+                  {index + 1}. {title}
+                </p>
+                <p className="text-secondary-text mt-1">{detail}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </article>
+
+      <div className="grid md:grid-cols-2 gap-x-10 gap-y-14 mt-14">
+        {projects.map((project) => (
+          <article key={project.name} className="flex flex-col gap-3">
+            <div className="rounded-2xl overflow-hidden h-[240px] md:h-[300px] xl:h-[380px]">
+              <Image
+                src={project.image}
+                alt={`Screens of ${project.name}`}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="w-full h-full object-cover hover:scale-105 ease-in-out duration-500 transition-transform"
+              />
+            </div>
+            <h3 className="text-2xl font-semibold mt-2">{project.name}</h3>
+            <p className="text-lg text-secondary-text">{project.description}</p>
+            <Stack items={project.stack} />
+            <Links {...project} />
+          </article>
+        ))}
+      </div>
+
+      <h3 className="text-2xl font-semibold mt-20 mb-4">More automations and builds</h3>
+      <ul className="border-t border-primary-white/10">
+        {moreProjects.map((project) => (
+          <li key={project.name} className="grid md:grid-cols-[1fr_auto] gap-x-8 gap-y-2 md:items-center py-6 border-b border-primary-white/10">
+            <div className="flex flex-col gap-3">
+              <h4 className="text-xl font-semibold">{project.name}</h4>
+              <p className="text-secondary-text max-w-[700px]">{project.description}</p>
+              <Stack items={project.stack} />
+            </div>
+            <Links {...project} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  </Wrapper>
+);
 
 export default Projects;

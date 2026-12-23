@@ -62,7 +62,7 @@ const Footer = () => {
 
     // Project Details validation
     if (!formData.projectDetails.trim()) {
-      newErrors.projectDetails = 'Project details are required';
+      newErrors.projectDetails = 'Message is required';
       valid = false;
     }
 
@@ -123,11 +123,11 @@ const Footer = () => {
             className="lg:w-1/2 wow fadeInLeft"
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1.2, delay: 2.5 }}
+            transition={{ duration: 0.6 }}
           >
             <div className="xl:mt-0 md:mt-0 mt-20">
               <h2 className="text-[32px] xl:text-6xl font-bold mt-6 md:mt-0 xl:mt-0">
-                let’s do something awesome
+                Tell me what takes up your time
               </h2>
               <ul>
                 <li className="flex items-start gap-x-5 mt-10 xl:mt-20">
@@ -178,7 +178,7 @@ const Footer = () => {
               </ul>
             </div>
             <div className="text-primary-green text-sm xl:text-xl mb-5 xl:mb-0 mt-10 xl:mt-64">
-              Copyright © 2026 HernánArévalo. All rights reserved.
+              Copyright © 2026 Hernán Arévalo. All rights reserved.
             </div>
           </motion.div>
           <motion.div
@@ -188,15 +188,16 @@ const Footer = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <h3 className="text-3xl mb-6 text-primary-white/80 font-semibold">
-              Hey, how about we catch up over coffee and have a chat?
+              Hiring, or have a process to automate? Write to me.
             </h3>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <label className="block mb-2 text-lg xl:text-xl text-primary-white/80">
+                <label htmlFor="fullName" className="block mb-2 text-lg xl:text-xl text-primary-white/80">
                   Full Name*
                 </label>
                 <input
                   type="text"
+                  id="fullName"
                   name="fullName"
                   value={formData.fullName}
                   onChange={handleChange}
@@ -211,11 +212,12 @@ const Footer = () => {
                 )}
               </div>
               <div>
-                <label className="block mb-2 text-lg xl:text-xl text-primary-white/80">
+                <label htmlFor="email" className="block mb-2 text-lg xl:text-xl text-primary-white/80">
                   Email*
                 </label>
                 <input
                   type="email"
+                  id="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
@@ -228,11 +230,12 @@ const Footer = () => {
                 )}
               </div>
               <div>
-                <label className="block mb-2 text-lg xl:text-xl text-primary-white/80">
+                <label htmlFor="mobile" className="block mb-2 text-lg xl:text-xl text-primary-white/80">
                   Mobile
                 </label>
                 <input
                   type="text"
+                  id="mobile"
                   name="mobile"
                   value={formData.mobile}
                   onChange={handleChange}
@@ -245,10 +248,11 @@ const Footer = () => {
                 )}
               </div>
               <div>
-                <label className="block mb-2 text-lg xl:text-xl text-primary-white/80">
-                  Tell me your idea*
+                <label htmlFor="projectDetails" className="block mb-2 text-lg xl:text-xl text-primary-white/80">
+                  Message*
                 </label>
                 <textarea
+                  id="projectDetails"
                   name="projectDetails"
                   value={formData.projectDetails}
                   onChange={handleChange}

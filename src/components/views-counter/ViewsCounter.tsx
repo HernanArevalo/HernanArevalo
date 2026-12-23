@@ -17,10 +17,14 @@ export const ViewsCounter = () => {
     (window as any).__VIEW_ALREADY_COUNTED__ = true;
 
     const handleViews = async () => {
-      await updateViews();
-      const count = await getViews();
-      setViews(count);
-      setIsReady(true);
+      try {
+        // En desarrollo solo se lee, para no inflar el contador real
+        if (process.env.NODE_ENV === "production") await updateViews();
+        setViews(await getViews());
+        setIsReady(true);
+      } catch {
+        // Si Firestore no responde, el contador queda oculto
+      }
     };
 
     handleViews();

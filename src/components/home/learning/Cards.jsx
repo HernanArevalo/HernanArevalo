@@ -5,7 +5,6 @@ import Slider from 'react-slick';
 import { IoIosArrowRoundForward, IoIosArrowRoundBack } from 'react-icons/io';
 import Image from 'next/image';
 import user from '/public/user.png';
-import { TiStarFullOutline } from 'react-icons/ti';
 
 function SampleNextArrow(props) {
   const { onClick } = props;
@@ -190,7 +189,7 @@ const settings = {
                 <h2 className="text-primary-white font-semibold text-[22px] text-left">
                   {e.title}
                 </h2>
-                <p className="text-primary-white/30">{e.college}</p>
+                <p className="text-primary-white/60">{e.college}</p>
               </div>
             </div>
             <p className="pt-6 text-primary-white text-left text-xl font-light ">
@@ -200,38 +199,11 @@ const settings = {
             <div className="absolute bottom-6 left-0 right-0 px-4 text-primary-green ">
               <div className="flex justify-between items-center w-full">
                 <span>{e.age}</span>
-                <div className="flex items-center">
-                  {Array.from({ length: 5 }, (_, index) => (
-                    <span
-                      key={index}
-                      className="text-xl shimmer-star"
-                    >
-                      <TiStarFullOutline />
-                    </span>
-                  ))}
-                </div>
               </div>
             </div>
           </div>
         ))}
       </Slider>
-      <style jsx>{`
-        .shimmer-star {
-          animation: shimmer 1.5s infinite;
-        }
-
-        @keyframes shimmer {
-          0% {
-            opacity: 0.5;
-          }
-          50% {
-            opacity: 1;
-          }
-          100% {
-            opacity: 0.5;
-          }
-        }
-      `}</style>
     </div>
   );
 };
