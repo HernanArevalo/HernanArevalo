@@ -1,6 +1,7 @@
 import { StaticImageData } from "next/image";
 import buronImg from "@/../public/projects/buron-app.webp";
 import cabusBurgerImg from "@/../public/projects/cabus-burger.webp";
+import melvinImg from "@/../public/projects/melvin.webp";
 import oesteGafasAdminImg from "@/../public/projects/oeste-gafas-admin.webp";
 import paderImg from "@/../public/projects/pader.webp";
 import twitterBotImg from "@/../public/projects/twitter-bot.webp";
@@ -46,6 +47,15 @@ export const projects: Project[] = [
     image: twitterBotImg,
     link: "https://x.com/FrasesDeNTVG1",
     githubLink: "https://github.com/HernanArevalo/twitter-lyrics-bot",
+  },
+  {
+    name: "MELVIN",
+    description:
+      "The website of my own 3D-printed trophy studio, with an order form and an admin panel that quotes each job from print time, filament and labor.",
+    stack: ["Next.js", "TypeScript", "Supabase"],
+    image: melvinImg,
+    link: "https://melvin3d.vercel.app",
+    githubLink: "https://github.com/HernanArevalo/melvin-web",
   },
   {
     name: "Cabus Burgers",

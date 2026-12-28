@@ -83,7 +83,7 @@ const Projects = () => (
 
       <div className="grid md:grid-cols-2 gap-x-10 gap-y-14 mt-14">
         {projects.map((project) => (
-          <article key={project.name} className="flex flex-col gap-3">
+          <article key={project.name} className="flex flex-col gap-3 md:last:odd:col-span-2">
             <div className="rounded-2xl overflow-hidden h-[240px] md:h-[300px] xl:h-[380px]">
               <Image
                 src={project.image}
