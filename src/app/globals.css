@@ -8,9 +8,24 @@
   }
 }
 
+:root {
+  --band-black: #111111;
+  --band-gray: #1e1e1e;
+  --band-fade: 160px;
+}
+
+/* Las secciones alternan negro y gris; cada una arranca fundiéndose desde la anterior */
+.band-black {
+  background: linear-gradient(var(--band-gray), var(--band-black) var(--band-fade));
+}
+
+.band-gray {
+  background: linear-gradient(var(--band-black), var(--band-gray) var(--band-fade));
+}
+
 html {
   scroll-behavior: smooth;
-  background-color: #111111;
+  background-color: var(--band-black);
   color: #ffffff;
   overflow-x: hidden;
 }

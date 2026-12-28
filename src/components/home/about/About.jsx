@@ -36,7 +36,7 @@ const About = () => {
   return (
     <div
       id="about"
-      className="div-container bg-primary-gray w-full px-3 lg:px-0"
+      className="div-container w-full px-3 lg:px-0"
     >
       <Wrapper>
         <div className="flex flex-col justify-center items-center w-full min-h-screen py-20">
@@ -94,7 +94,7 @@ const About = () => {
                   </p>
                 </motion.div>
               </div>
-              <div className="h-[2px] w-full bg-gradient-to-r from-primary-gray via-primary-green to-primary-gray rounded-full my-5"></div>
+              <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-primary-green to-transparent rounded-full my-5"></div>
               <div className="flex items-center gap-10 mt-4 flex-wrap w-full">
                 <motion.div
                   variants={statItemVariants}

@@ -55,7 +55,7 @@ const services = [
     };
 
     return (
-        <div id='services' className='div-container bg-primary-gray py-24'>
+        <div id='services' className='div-container py-24'>
             <Wrapper>
                 <div className='flex flex-col h-full justify-center items-center w-full px-3 xl:px-0'>
                     <Heading

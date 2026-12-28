@@ -22,17 +22,29 @@ export default function Home() {
         <main>
           <Hero />
           <AnimText text={'AI Automation Engineer'} />
-          <Projects />
-          <Services />
-          <Experience />
-          <About />
-          <div className="pt-20">
+          <div className="band-gray">
+            <Projects />
+          </div>
+          <div className="band-black">
+            <Services />
+          </div>
+          <div className="band-gray">
+            <Experience />
+          </div>
+          <div className="band-black">
+            <About />
+          </div>
+          <div className="band-gray pt-20">
             <AnimText text={'My Skills'} />
             <Skills />
           </div>
-          <Learning />
+          <div className="band-black">
+            <Learning />
+          </div>
         </main>
-        <Footer />
+        <div className="band-gray">
+          <Footer />
+        </div>
       </div>
     </MotionConfig>
   );
