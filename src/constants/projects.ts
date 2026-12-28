@@ -51,7 +51,7 @@ export const projects: Project[] = [
   {
     name: "MELVIN",
     description:
-      "The website of my own 3D-printed trophy studio, with an order form and an admin panel that quotes each job from print time, filament and labor.",
+      "The website of a 3D-printed trophy studio, with an order form and an admin panel that quotes each job from print time, filament and labor.",
     stack: ["Next.js", "TypeScript", "Supabase"],
     image: melvinImg,
     link: "https://melvin3d.vercel.app",
